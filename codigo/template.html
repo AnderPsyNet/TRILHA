@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRILHA · fluxo automatizado de análise estatística</title>
+<style>
+:root{--ink:#1b2529;--petrol:#153e4a;--amber:#d49a4a;--paper:#f6f4ef;--card:#fff;--line:#dcd7cc;--mute:#5d686c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header{background:var(--petrol);color:#fff;padding:18px 24px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h1{margin:0;font:700 34px/1 Georgia,serif;letter-spacing:.18em}
+header p{margin:6px 0 0;font-size:14px;opacity:.85;max-width:720px}
+header label{font-size:13px}
+#steps{display:flex;gap:6px;padding:12px 24px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+#steps button{flex:1;min-width:150px;display:flex;gap:10px;align-items:center;text-align:left;background:none;color:var(--ink);border:1px solid var(--line);border-bottom:4px solid var(--line);padding:8px 10px}
+#steps button b{font:700 24px Georgia,serif;color:var(--petrol)}
+#steps button small{display:block;color:var(--mute);font-size:11.5px;line-height:1.3}
+#steps button.done{border-bottom-color:var(--petrol)}
+#steps button.on{border-bottom-color:var(--amber);background:#fbf3e6}
+#steps button:disabled{opacity:.45}
+main{max-width:1100px;margin:0 auto;padding:24px}
+h2{font:600 26px Georgia,serif;color:var(--petrol);margin:0 0 4px}
+.lead{margin-top:0;color:var(--mute)}
+button{font:600 14px inherit;font-family:inherit;background:var(--petrol);color:#fff;border:0;border-radius:6px;padding:10px 16px;cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button.ghost{background:#fff;color:var(--petrol);border:1px solid var(--petrol)}
+button.mini{padding:0 7px;margin-left:3px;background:#e8eef0;color:var(--petrol)}
+select,input,textarea{font:inherit;font-size:14px;padding:6px 8px;border:1px solid #bdb7aa;border-radius:5px;max-width:100%;background:#fff;color:var(--ink)}
+input[type=number]{width:64px}input.sc{width:120px}
+.drop{border:2px dashed #b9ae98;border-radius:10px;padding:22px;text-align:center;background:var(--card);margin-bottom:16px}
+.drop button{margin:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;color:var(--mute);font-size:13px}
+.stats b{display:block;font-size:24px;color:var(--petrol)}
+.decide{background:#fbf3e6;border-left:5px solid var(--amber);border-radius:6px;padding:10px 18px;margin:16px 0}
+.decide h3{margin:0;font-size:15px}.decide ol{margin:6px 0;padding-left:20px}
+.alert{background:#fbe9e5;border-left:5px solid #a2432f;padding:10px 16px;border-radius:6px}
+.scroll{overflow:auto;max-width:100%}.tall{max-height:440px;border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13.5px}
+th,td{padding:6px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #ece8df}
+thead th{border-bottom:2px solid var(--ink);position:sticky;top:0;background:#fff}
+.preview td,.preview th{white-space:nowrap}
+.order{margin:2px 0;padding-left:20px;font-size:13px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;padding:11px 0;font-weight:600}
+details[open]{padding-bottom:14px}
+.res>summary span:first-child{margin-right:10px}
+.inc{font-size:13px;color:var(--mute)}
+figure.apa{margin:18px 0}figcaption{font-style:italic;margin-bottom:6px;font-weight:600}
+figure img{max-width:100%;height:auto;border:1px solid #eee}
+figure small{display:block;color:var(--mute);margin-top:4px}
+.assume{background:#f2f5f5;border-radius:6px;padding:8px 14px;margin:12px 0}
+.assume h4{margin:2px 0}.assume ul{list-style:none;padding:0;margin:6px 0;font-size:13.5px}
+.assume li{display:flex;gap:10px;margin:5px 0;align-items:baseline}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:1px 9px;white-space:nowrap}
+.pill.ok{background:#dcefe1;color:#1d5c34}.pill.warn{background:#fcebc4;color:#7a5200}.pill.no{background:#eee;color:#555}.pill.info{background:#dde8f3;color:#24507a}
+.map .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.map ul{list-style:none;padding:0}.map li{border-left:3px solid var(--line);padding:2px 10px;margin:8px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 14px;align-items:start}
+.card>summary{display:flex;gap:10px;align-items:flex-start}
+.card.no{opacity:.72}
+.fld{display:block;margin:10px 0}.fld>select,.fld>input,.fld>textarea{display:block;width:100%;margin-top:3px}
+fieldset{border:1px solid var(--line);border-radius:6px;margin:10px 0;min-width:0}
+.checks{max-height:190px;overflow:auto;display:flex;flex-direction:column;font-size:14px;margin-bottom:8px}
+.bar{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0;font-size:14px}
+.incl{list-style:none;padding:0;columns:2 320px}
+.nav{display:flex;justify-content:space-between;margin:28px 0}
+#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:8px;z-index:9;max-width:92%}
+body.busy{cursor:progress}body.busy::after{content:"Calculando…";position:fixed;inset:0;background:rgba(246,244,239,.75);display:grid;place-items:center;font:600 22px Georgia,serif;z-index:8}
+footer{text-align:center;color:var(--mute);font-size:12.5px;padding:20px}
+@media (max-width:640px){main{padding:14px}#steps button span{display:none}#steps button{min-width:44px;justify-content:center}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div><h1>TRILHA</h1><p><b>T</b>riagem · <b>R</b>econhecimento · <b>I</b>nspeção · <b>L</b>igações · <b>H</b>orizontes · <b>A</b>PA<br>Fluxo automatizado de análise de dados estatísticos para pesquisas em representações sociais</p></div>
+<label>Números no formato <select id="dec"><option value=",">0,05 (português)</option><option value=".">.05 (APA original)</option></select></label>
+</header>
+<nav id="steps" aria-label="Etapas do fluxo"></nav>
+<main id="view"></main>
+<div id="msg" role="alert" hidden></div>
+<footer>TRILHA 1.0 · funciona sem internet; os dados não saem do seu computador. O aplicativo orienta, mas não substitui o julgamento teórico e metodológico.<br><a href="docs/index.html" target="_blank" rel="noopener">Documentação: manual, métodos e validação</a></footer>
+/*SCRIPTS*/
+</body>
+</html>

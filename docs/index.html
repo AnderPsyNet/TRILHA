@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TRILHA · documentação</title><style>body{max-width:860px;margin:0 auto;padding:24px;font:16px/1.6 "Segoe UI",system-ui,sans-serif;color:#1b2529;background:#f6f4ef}h1,h2,h3{font-family:Georgia,serif;color:#153e4a}table{display:block;overflow-x:auto;border-collapse:collapse;background:#fff}th,td{border-bottom:1px solid #dcd7cc;padding:6px 10px;text-align:left;vertical-align:top}a{color:#153e4a}code{background:#eae6dc;padding:1px 5px;border-radius:4px}</style></head><body>
+<h1 id="trilha-documentacao">TRILHA: documentação</h1>
+<p><a href="../index.html">Abrir o aplicativo</a> · <a href="../exemplos/modelo-TRILHA.xlsx">Planilha-modelo</a> · <a href="../exemplos/relatorio-exemplo.docx">Relatório de exemplo</a></p>
+<h2 id="1-manual-de-uso">1. Manual de uso</h2>
+<h3 id="preparar-a-planilha">Preparar a planilha</h3>
+<ul>
+<li>Uma linha por participante, uma coluna por variável, nomes das variáveis na primeira linha.</li>
+<li>Itens da mesma escala com o mesmo prefixo e número: <code>atitude_1</code>, <code>atitude_2</code>.</li>
+<li>Evocações livres em <code>evocacao_1</code>, <code>evocacao_2</code>, na ordem em que foram ditas.</li>
+<li>Célula vazia significa sem resposta. Outros códigos (99, NA) são declarados na etapa T.</li>
+<li>Retire nomes, CPF, e-mail e outros dados que identifiquem participantes.</li>
+<li>Formatos aceitos: <code>.xlsx</code>, <code>.xlsm</code>, <code>.csv</code> e <code>.txt</code> delimitado. O formato antigo <code>.xls</code> não é aceito.</li>
+</ul>
+<h3 id="etapas">Etapas</h3>
+<ol>
+<li><strong>Triagem:</strong> carregar o arquivo, conferir ausentes e linhas repetidas, declarar se as observações são independentes.</li>
+<li><strong>Reconhecimento:</strong> confirmar o tipo de cada variável (nominal, ordinal, item Likert, quantitativa, evocação, texto, identificador), ordenar categorias, inverter itens e nomear escalas. O escore é a média dos itens, com ao menos 80% respondidos. O mapa mostra os caminhos abertos, com ressalva ou fechados.</li>
+<li><strong>Inspeção:</strong> frequências, medidas de tendência central e dispersão, gráficos, consistência interna.</li>
+<li><strong>Ligações:</strong> matriz de elegibilidade dos pares, execução dos testes escolhidos, medidas repetidas e síntese com correção de Holm.</li>
+<li><strong>Horizontes:</strong> técnicas multivariadas e análises próprias da Teoria das Representações Sociais.</li>
+<li><strong>APA:</strong> escolher o que entra no relatório e gerar o arquivo Word.</li>
+</ol>
+<h2 id="2-metodos-estatisticos">2. Métodos estatísticos</h2>
+<p>Nível de significância de 0,05, bilateral. Ausentes excluídos análise a análise.</p>
+<p><strong>Regra de normalidade:</strong> Shapiro-Wilk com p &gt; 0,05, ou n ≥ 30 com assimetria absoluta &lt; 2 e curtose absoluta &lt; 7. O pesquisador pode forçar a escolha paramétrica ou não paramétrica.</p>
+<h3 id="bivariadas">Bivariadas</h3>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Teste</th>
+<th>Pressupostos verificados ou indicados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duas categóricas</td>
+<td>Qui-quadrado; Fisher (2×2) ou Monte Carlo se houver frequências esperadas baixas; V de Cramer; resíduos ajustados</td>
+<td>Independência; no máximo 20% das esperadas abaixo de 5 e nenhuma abaixo de 1</td>
+</tr>
+<tr>
+<td>Dois grupos e variável numérica</td>
+<td>t de Student, t de Welch ou Mann-Whitney</td>
+<td>Normalidade por grupo; homogeneidade (Levene com mediana)</td>
+</tr>
+<tr>
+<td>Três ou mais grupos</td>
+<td>ANOVA, ANOVA de Welch ou Kruskal-Wallis; comparações com correção de Holm</td>
+<td>Os mesmos</td>
+</tr>
+<tr>
+<td>Ordinais ou numéricas</td>
+<td>Pearson, Spearman, tau-b de Kendall</td>
+<td>Normalidade, linearidade ou monotonicidade</td>
+</tr>
+<tr>
+<td>Medidas repetidas</td>
+<td>t pareado, Wilcoxon, McNemar, Friedman</td>
+<td>Mesmas pessoas; distribuição das diferenças</td>
+</tr>
+</tbody>
+</table>
+<h3 id="multivariadas">Multivariadas</h3>
+<table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Critérios e pressupostos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regressão linear múltipla</td>
+<td>n ≥ 50 + 8m; VIF &lt; 5; resíduos normais; Breusch-Pagan; Durbin-Watson; distância de Cook; linearidade (gráfico)</td>
+</tr>
+<tr>
+<td>Regressão logística binária</td>
+<td>10 eventos por termo; VIF; convergência; Hosmer-Lemeshow</td>
+</tr>
+<tr>
+<td>Análise fatorial exploratória</td>
+<td>n ≥ 100; KMO ≥ 0,60; Bartlett; eixo principal; análise paralela; rotação promax ou varimax</td>
+</tr>
+<tr>
+<td>Agrupamentos (k-médias)</td>
+<td>n ≥ 50; variáveis padronizadas; silhueta</td>
+</tr>
+<tr>
+<td>MANOVA de um fator</td>
+<td>Traço de Pillai; M de Box; correlação entre dependentes; tamanho dos grupos</td>
+</tr>
+<tr>
+<td>Correspondência simples e múltipla</td>
+<td>Categorias com ao menos 5%; correção de Benzécri na múltipla</td>
+</tr>
+</tbody>
+</table>
+<h3 id="teoria-das-representacoes-sociais">Teoria das Representações Sociais</h3>
+<ul>
+<li><strong>Análise prototípica:</strong> quadrantes de Vergès pela frequência média e pela ordem média de evocação. Frequência mínima automática de 5% dos participantes.</li>
+<li><strong>Similitude:</strong> árvore máxima a partir das coocorrências por participante.</li>
+<li>O aplicativo só iguala maiúsculas e pontuação final. Sinônimos e plurais precisam ser padronizados antes, na planilha.</li>
+</ul>
+<h3 id="fidedignidade">Fidedignidade</h3>
+<p>Alfa de Cronbach, ômega de McDonald (solução de um fator), correlação item-total corrigida e alfa se o item for excluído.</p>
+<h2 id="3-validacao">3. Validação</h2>
+<p><strong>Conferidos</strong> contra SciPy, statsmodels ou NumPy, com valores concordantes: Shapiro-Wilk, Levene, ANOVA, t de Student e de Welch, Mann-Whitney, Kruskal-Wallis, qui-quadrado, Fisher, Pearson, Spearman, Kendall, Friedman, Wilcoxon, regressão linear (p, R², VIF, Breusch-Pagan), regressão logística, MANOVA, alfa de Cronbach, KMO, Bartlett, autovalores e inércia da correspondência simples.</p>
+<p><strong>Ainda não conferidos</strong> com outro programa: cargas fatoriais e rotações, análise paralela, ômega, agrupamentos, correspondência múltipla, ANOVA de Welch, comparações múltiplas, McNemar, análise prototípica e similitude. Confira no JASP, no jamovi ou no IRaMuTeQ antes de publicar.</p>
+<h2 id="4-limites-da-versao-10">4. Limites da versão 1.0</h2>
+<ul>
+<li>Análise fatorial com correlações de Pearson, não policóricas.</li>
+<li>Sem ANOVA fatorial, modelos mistos, equações estruturais ou ponderação amostral.</li>
+<li>O texto automático descreve resultados; a interpretação teórica é do pesquisador.</li>
+</ul>
+<h2 id="5-para-quem-for-modificar">5. Para quem for modificar</h2>
+<p>Na pasta <code>codigo/</code>: <code>stats.js</code> (cálculos), <code>app.js</code> (dados e análises), <code>ui.js</code> (telas), <code>charts.js</code> (figuras), <code>report.js</code> (Word), <code>template.html</code> (aparência). Para montar o aplicativo: <code>npm install &amp;&amp; python3 build.py</code>.</p>
+<p>As bibliotecas ExcelJS e docx estão incorporadas ao aplicativo; as licenças estão em <code>LICENCAS-DE-TERCEIROS.txt</code>.</p>
+</body></html>

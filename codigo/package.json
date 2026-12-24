@@ -1,0 +1,16 @@
+{
+  "name": "trilha",
+  "version": "1.0.0",
+  "description": "TRILHA - fluxo automatizado de análise de dados estatísticos",
+  "scripts": {
+    "build": "python3 build.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "docx": "^9.20.0",
+    "exceljs": "^4.4.0"
+  },
+  "private": true
+}
